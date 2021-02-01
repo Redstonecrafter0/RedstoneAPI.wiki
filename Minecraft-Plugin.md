@@ -40,6 +40,78 @@ update:
     adminjoin: true # Send to players with the notify permissions that a new version is available on join
 ```
 
+## PluginBase
+This is a more advanced base class for Bungeecord plugins.
+```java
+public class TestPlugin extends BungeecordPlugin { ... }
+```
+
+### Config
+This base class provides a `config.yml` by default.
+
+#### Get
+To get the config use this example code.
+```java
+Configuration config = getConfig();
+```
+
+#### Load
+Load / reload the config.
+```java
+loadConfig();
+```
+
+#### saveDefaultConfig
+Save the config stored in the resources
+```java
+saveDefaultConfig("bungeeconfig.yml"); // the filename is the filename in the resources folder
+```
+
+### Render Colors
+Render the String to a colored String for Minecraft using the key '&'
+```java
+String colored = renderColors("&cThis is red");
+```
+
+### Register Permissions
+Register permissions so permission managers like LuckPerms as able to autocomplete it.
+```java
+registerPermissions("permission1.test", "permission2.admin", ...);
+```
+
+### Register Commands
+Register all commands at once in the simplest way possible.
+```java
+registerCommands(command1, command2, ...);
+```
+
+### Register Listeners
+Register all listeners at once in the simplest way possible.
+```java
+registerListeners(listener1, listener2, ...);
+```
+
+### Send Console message
+Send a message to the console
+```java
+sendConsoleMessage("test");
+```
+
+### Scheduler
+Schedule some stuff
+
+#### Task
+Schedule a Task for later
+```java
+schedule(() -> System.out.println("This is printed after 5 seconds"), 5, TimeUnit.SECONDS);
+```
+
+#### TimerTask
+Schedule a Task to be run every n units.
+```java
+schedule(() -> System.out.println("This is printed every 5 seconds beginning after 15 seconds"), 15, 5, TimeUnit.SECONDS);
+```
+
 ## Get the instance
 To get the plugin instance use this example code.
 ```java
@@ -170,6 +242,32 @@ RedstoneAPIBungee.getInstance().getUserManager().setPersistance(2592000000‬);
 ```
 
 # Spigot
+
+## PluginBase
+This is a advanced Plugin base for Spigot plugins.
+```java
+public class TestPlugin extends SpigotPlugin {
+
+    @Override
+    public void onEnabled() { ... } // Notice the methods name ends with a 'd'
+
+    @Override
+    public void onServerLoaded() { ... } // This is executed after the Server completed loading
+
+}
+```
+
+### Register Listener
+Register multiple Listener easily.
+```java
+registerListeners(listener1, listener2);
+```
+
+### Render Colors
+Color a String by the key '&'
+```java
+renderColors("&cThis is red.");
+```
 
 ## Events
 
