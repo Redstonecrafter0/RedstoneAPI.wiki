@@ -10,4 +10,190 @@ To use the RedstoneAPI in your plugin just add the Maven dependency as described
 depend:
   - RedstoneAPI
 ```
-In case you also make a Spigot and Bungeecord plugin put it in your bungee.yml.
+In case you make a Spigot and Bungeecord plugin put it in your bungee.yml.
+
+## permissions
+At the moment there is only one permission for both Spigot and Bungeecord.
+- redstoneapi.admin.notifyupdate: Get notified when a newer version is available
+
+# Bungeecord
+
+## config
+```yml
+usermanager:
+  enabled: true # Enable or disable the usermanager
+  fetchonmissing: true # Get the user from the MojangAPI when the persistance is over or the player was not logged in before
+  persistance: 30 # persistance in days how long the stored playernames are valid
+  storage:
+    type: SQLITE # SQLITE or MYSQL | how to store the playernames and their uuids
+    mysql:
+      host: 'localhost'
+      port: 3306
+      database: 'redstoneapi'
+      username: 'redstoneapi'
+      password: 'redstoneapi'
+    sqlite:
+      name: 'redstoneapi.db' # filename
+update:
+  notify:
+    console: true # Log on console when a new version is available
+    adminjoin: true # Send to players with the notify permissions that a new version is available on join
+```
+
+## Get the instance
+To get the plugin instance use this example code.
+```java
+RedstoneAPIBungee instance = RedstoneAPIBungee.getInstance();
+```
+
+## UserManager
+Since Bungeecord does not provide a native ability for offline user management the RedstoneAPI implements this.
+
+## Get the instance
+To get the instance of the UserManager you can use this example code.
+```java
+UserManager userManager = RedstoneAPIBungee.getInstance().getUserManager();
+```
+
+## The User object
+The User object provides some basic features and can provide the ProxiedPlayer if online.
+
+### getUniqueId
+Get the UUID of the User
+```java
+UUID uuid = user.getUniqueId();
+```
+
+### getPlayerName
+Does what it says. Get the playername
+```java
+String playername = user.getPlayerName();
+```
+
+### isOnline
+Returns true if the player is online.
+```java
+boolean online = user.isOnline();
+```
+
+### getOnlinePlayer
+Get the ProxiedPlayer instance. Returns 'null' if the player is offline.
+```java
+ProxiedPlayer player = user.getOnlinePlayer();
+```
+
+## Use the UserManager
+You can user the UserManager to get User objects or check them.
+
+### Get a User
+Get a User instance by one of the following options
+
+#### By name
+Get the User by his name
+```java
+User user = RedstoneAPIBungee.getInstance().getUserManager().getUser("playername");
+```
+
+#### By UUID
+Get the User by his UUID
+```java
+User user = RedstoneAPIBungee.getInstance().getUserManager().getUser(UUID.fromString("00000000-0000-0000-0000-000000000000"));
+```
+
+#### By ProxiedPlayer
+Get the user by a ProxiedPlayer instance
+```java
+ProxiedPlayer player = ProxyServer.getInstance.getPlayer("playername");
+User user = RedstoneAPIBungee.getInstance().getUserManager().getUser(player);
+```
+
+#### By PendingConnection
+The PendingConnection is for provided by the PreLoginEvent
+```java
+User user = RedstoneAPIBungee.getInstance().getUserManager().getUser(pendingConnection);
+```
+
+### isRegistered
+Check if the player if already registered / known in the database. Since players connecting to the server are automatically stored in the database the check is useless for ProxiedPlayer and PendingConnection.
+
+#### By Name
+Returns true if the name is already in the database.
+```java
+boolean registered = RedstoneAPIBungee.getInstance().getUserManager().isRegistered("playername");
+```
+
+#### By UUID
+Returns true if the UUID is already in the database.
+```java
+boolean registered = RedstoneAPIBungee.getInstance().getUserManager().isRegistered(UUID.fromString("00000000-0000-0000-0000-000000000000"));
+```
+
+#### By User
+Because it is possible to create a User instance by the contructor this check is possible but propably useless. The check is done using the UUID. Use it or ignore it.
+```java
+User user = RedstoneAPIBungee.getInstance().getUserManager().getUser("playername");
+boolean registered = RedstoneAPIBungee.getInstance().getUserManager().isRegistered(user);
+```
+
+### updateUser
+If the UUID doesn't exist already a new User will be stored in the database else the playername will be updated.
+```java
+RedstoneAPIBungee.getInstance().getUserManager().updateUser(UUID.fromString("00000000-0000-0000-0000-000000000000"), "playername");
+```
+
+### Settings
+
+#### Fetch on missing
+Whether fetching a User from the MojangAPI is enabled if the User is missing or the name is outdated or not.
+
+##### Get
+```java
+boolean enabled = RedstoneAPIBungee.getInstance().getUserManager().isFetchOneMissing();
+```
+
+##### Set
+```java
+RedstoneAPIBungee.getInstance().getUserManager().setFetchOnMissing(true);
+```
+
+#### Persistance
+The amount of milliseconds the username is valid if fetchOnMissing is enabled.
+
+##### Get
+```java
+long millis = RedstoneAPIBungee.getInstance().getUserManager().getPersistance();
+```
+
+##### Set
+```java
+RedstoneAPIBungee.getInstance().getUserManager().setPersistance(2592000000‬);
+```
+
+# Spigot
+
+## Events
+
+### PlayerJumpEvent
+Since this event is missing on Spigot the RedstoneAPI adds it. The event is fired when a Player jumps.
+```java
+@EventHandler
+public void onJump(PlayerJumpEvent event) { ... }
+```
+
+#### getPlayer
+Get the player that jumped.
+```java
+Player player = event.getPlayer();
+```
+
+#### getFrom
+The Location of the Player before the jump.
+```java
+Location from = event.getFrom();
+```
+
+#### getTo
+The Location of the Player after the jump (in air).
+```java
+Location to = event.getTo();
+```
