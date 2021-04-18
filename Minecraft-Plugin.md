@@ -10,7 +10,7 @@ To use the RedstoneAPI in your plugin just add the Maven dependency as described
 depend:
   - RedstoneAPI
 ```
-In case you make a Spigot and Bungeecord plugin put it in your bungee.yml.
+In case you make a Spigot and Bungeecord plugin put it also in your bungee.yml.
 
 ## permissions
 At the moment there is only one permission for both Spigot and Bungeecord.
