@@ -224,7 +224,7 @@ Whether fetching a User from the MojangAPI is enabled if the User is missing or 
 
 ##### Get
 ```java
-boolean enabled = RedstoneAPIBungee.getInstance().getUserManager().isFetchOneMissing();
+boolean enabled = RedstoneAPIBungee.getInstance().getUserManager().isFetchOnMissing();
 ```
 
 ##### Set
