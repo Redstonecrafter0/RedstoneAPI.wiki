@@ -39,7 +39,7 @@ update:
     console: true # Log on console when a new version is available
     adminjoin: true # Send to players with the notify permissions that a new version is available on join
 ipc:
-  enabled: false # Whether to enable the builtin IPCServer. If enabled make sure its protected by a firewall.
+  enabled: false # Whether to enable the builtin IPCServer. If enabled make sure its protected by a firewall. Undocumented!
   host: '127.0.0.1' # The hostname to listen for
   port: 2000 # The server port
 ```
@@ -243,31 +243,6 @@ long millis = RedstoneAPIBungee.getInstance().getUserManager().getPersistance();
 ##### Set
 ```java
 RedstoneAPIBungee.getInstance().getUserManager().setPersistance(2592000000‬);
-```
-
-## IPCServer
-The IPCServer has to be enabled in the config first. Then you need to whitelist a token for example from your config.
-It is explained in more detail [here](https://github.com/Redstonecrafter0/RedstoneAPI/wiki/IPC).
-```java
-boolean ipcActive = RedstoneAPIBungee.getInstance().isIpcEnabled();
-
-IPCServer ipcServer = RedstoneAPIBungee.getInstance().getIpcServer();
-```
-
-### Whitelist
-To whitelist a new token or remove it use following example code.
-```java
-RedstoneAPIBungee.getInstance().getIpcServer().whitelistAdd("token");
-
-RedstoneAPIBungee.getInstance().getIpcServer().whitelistRemove("token");
-```
-
-### ServerProcessor
-Register or unregister a ServerProcessor using following example code.
-```java
-RedstoneAPIBungee.getInstance().getIpcServer().addProcessor(processor);
-
-RedstoneAPIBungee.getInstance().getIpcServer().removeProcessor(processor);
 ```
 
 # Spigot
