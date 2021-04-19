@@ -299,3 +299,98 @@ The Location of the Player after the jump (in air).
 ```java
 Location to = event.getTo();
 ```
+
+## InventoryHelper
+The InventoryHelper can store inventories, itemstacks and itemmeta in json objects and restore it.
+
+### ItemMeta
+Serializing is easy but deserializing must be explained.
+To deserialize you have to first get the ItemMeta from an ItemStack, deserialize and set the ItemMeta again.
+
+#### Serialize
+```java
+JSONObject obj = InventoryHelper.serializeItemMeta(itemMeta);
+```
+
+#### Deserialize
+```java
+ItemStack itemStack;
+JSONObject obj;
+ItemMeta itemMeta = itemStack.getItemMeta();
+InventoryHelper.deserializeItemMeta(data, itemMeta);
+```
+
+### ItemStack
+
+#### Serialize
+```java
+JSONObject obj = InventoryHelper.serializeItemStack(itemStack);
+```
+
+#### Deserialize
+```java
+ItemStack itemStack = InventoryHelper.deserializeItemStack(obj);
+```
+
+### Inventory
+Use this only for custom inventories without owners.
+
+#### Serialize
+```java
+JSONObject obj = InventoryHelper.serializeInventory(inventory);
+```
+
+#### Deserialize
+```java
+Inventory inventory = InventoryHelper.deserializeInventory(obj);
+```
+
+## GuiInventory
+There is a wrapper for using inventories with items to create a clickable GUI.
+
+### Create
+```java
+//                                  title |rows| on open     | on close
+GuiInventory gui = new GuiInventory("title", 6, (event) -> {}, (event) -> {});
+// OnOpen and OnClose could be used for loading and storing settings.
+
+// You can set onOpen and onClose later also.
+gui.setOnGuiOpen((event) -> {});
+gui.setOnGuiClose((event) -> {});
+
+int size = gui.size();
+
+String title = gui.getTitle();
+
+// Get open inventories for players. This is needed so the different options are different for different players.
+Map<Player, Inventory> inventories = gui.getInventories();
+
+// Get open inventory of player.
+Inventory inventory = gui.getFor(player);
+
+// Open the inventory for a player.
+gui.openFor(player);
+
+// Example for a switch with items diamond on and emerald off. Can be further customized with lores etc.
+Map<Boolean, ItemStack> states = new HashMap<>();
+states.put(true, new ItemStack(Material.DIAMOND));
+states.put(false, new ItemStack(Material.EMERALD));
+GuiOptionStates guiOptionStates = new GuiOptionStates(states, false); // The second argument must be type of the maps key and is the default state that must be in the states map.
+
+// Set options with items and corresponding states.
+gui.setOption(new GuiInventory.Option(0, 0, ), guiOptionStates); // Set clickevent for topleft item.
+```
+
+### Register
+On its own the GuiInventory won't do much so it has to be known to the GuiInventoryManager which takes care of firing events etc.
+
+```java
+// Get the instance.
+GuiInventoryManager manager = RedstoneAPISpigot.getInstance().getInventoryManager();
+
+// Add GuiInventory
+manager.addInventory(guiInventory);
+
+// Or remove GuiInventory
+manager.removeInventory(guiInventory);
+```
