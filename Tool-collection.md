@@ -139,6 +139,12 @@ Get the [protocol version](https://wiki.vg/Protocol_version_numbers) number.
 int protocol = slp.getProtocol();
 ```
 
+## Ping
+Get the latency.
+```java
+long ping = slp.getLatency();
+```
+
 # MinecraftColors
 A enum that contains all colors available in Minecraft.
 
@@ -201,6 +207,12 @@ Ever wanted to round a number to a specific length?
 double rounded = IntUtils.round(1234.56789, 2);
 ```
 
+## normalize
+Get a double array of a double array with only values from 0 to 1.
+```java
+double[] normalized = IntUtils.normalize(1, 23, 1, 214, 412, 412, 41, 513, 51);
+```
+
 # StringUtils
 
 ## sameChar
@@ -213,6 +225,22 @@ String str = StringUtils.sameChar('+', 20);
 Check if a String is valid by providing the text to check and a whitelist. There is a default whitelist
 ```java
 boolean valid = StringUtils.isValid("Is this valid or ⓝⓞⓣ?", StringUtils.DEFAULT_WHITELISTED_CHARS);
+```
+
+## stringFromError
+Get the stacktrace of an exception as a String.
+```java
+try {
+  throw new NullPointerException();
+} catch (Throwable e) {
+  String error = StringUtils.stringFromError(e);
+}
+```
+
+## parseArgs
+Parse args with joining arguments when between quotation marks ans backslash escaping.
+```java
+String[] args = StringUtils.parseArgs("whatever \"you are\\\" using\" here);
 ```
 
 # Version
@@ -300,6 +328,7 @@ HttpHeader header = new HttpHeader("key", "value");
 
 ### GET
 Perform a 'GET' request.
+It works similar for HEAD and DELETE.
 ```java
 HttpRequest response = HttpRequest.get("localhost");
 
@@ -309,6 +338,7 @@ HttpRequest response = HttpRequest.get("localhost", new HttpHeader("key", "value
 
 ### POST
 Perform a 'POST' request.
+It works similar for PUT and PATCH.
 ```java
 HttpRequest response = HttpRequest.post("localhost", "lol".getBytes(StandardCharsets.UTF_8));
 
@@ -355,16 +385,25 @@ Get the [MIME type](https://de.wikipedia.org/wiki/Internet_Media_Type) of the re
 String mime = response.getMimeType();
 ```
 
+# Terminal
+The terminal uses the console input for performing commands because it behaves similar to the CommandManager of the [DiscordBot](https://github.com/Redstonecrafter0/RedstoneAPI/wiki/DiscordBot) i reference it here.
 
+# EventManager
+The EventManager is just a codebase you can use for an event system in your program.
+For a class to have events it must extend EventHandler.
+Each event is annotated with @EventListener or @EventListener(priority = 0) as the default priority.
+En event can be made by extending the Event abstract class.
+If it should be cancable implement CancellableEvent.
+To register an EventHandler use registerEventListener on the EventManager.
+To fire an Event use fireEvent on the EventManager.
 
+# Proxy
+There are SOCKS4 and SOCKS5 without authentication predefined.
+It behaves like a normal Socket object but is proxied through SOCKS.
+Notice that the traffic is **NOT** encrypted due to the protocol and has to be done manually.
+Create an instance with the parameters of the proxy server host and proxy server port.
+Connect to where you want to proxy to by using the host and port of it in the connect method.
+You can get the InputStream and OutputStream to send and receive data.
 
-
-
-
-
-
-
-
-
-
-
+# HashLib
+It is basicly a collection of static methods and is selfexplaing on usage.
